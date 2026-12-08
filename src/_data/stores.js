@@ -129,9 +129,9 @@ const stores = [
     closed: true,
     closed_nearby: [
       {
-        name: "Wagyu Steak, Burger & Ramen (Halal) — Dotonbori",
-        note: "2F, 7-5 Soemoncho, Chuo-ku, Osaka",
-        url: "https://halal-food-wagyu.com/osaka/dotonbori/",
+        name: "Wagyu Steak & Burger (Halal) — Dotonbori Higashidori",
+        note: "1-3-1 Dotonbori, Chuo-ku, Osaka",
+        url: "https://steak.halal-food-wagyu.com/osaka/dotonbori-higashidori/",
       },
       {
         name: "Wagyu Burger (Halal) — Dotonbori Higashidori",
