@@ -16,7 +16,7 @@
 //
 //  ■ 社内名称 → ページの対応表
 //
-//      日本橋店   →  /osaka/nipponbashi/
+//      日本橋店   →  /osaka/nipponbashi/   ※閉店（閉店告知ページを表示中）
 //
 //  ■ 新しい店舗を追加する手順
 //
@@ -122,6 +122,23 @@ const stores = [
   // ─────────────────────────────────────────────
   {
     internal_name: "日本橋",
+
+    // --- 閉店 ---
+    //     closed: true のあいだは、通常のLPの代わりに閉店告知ページ（noindex・予約導線なし）を出します。
+    //     closed_nearby に書いた店舗へのリンクを告知ページに表示します。
+    closed: true,
+    closed_nearby: [
+      {
+        name: "Wagyu Steak, Burger & Ramen (Halal) — Dotonbori",
+        note: "2F, 7-5 Soemoncho, Chuo-ku, Osaka",
+        url: "https://halal-food-wagyu.com/osaka/dotonbori/",
+      },
+      {
+        name: "Wagyu Burger (Halal) — Dotonbori Higashidori",
+        note: "1F, 1-3-24 Dotonbori, Chuo-ku, Osaka",
+        url: "https://burger.halal-food-wagyu.com/osaka/dotonbori-higashidori/",
+      },
+    ],
 
     // --- 店名（Googleマップ登録名。ヒーローにこのまま表示されます） ---
     name: "Farm to Table 和牛烧肉自助 Wagyu Yakiniku BBQ All-You-Can-Eat Dotonbori Restaurant",

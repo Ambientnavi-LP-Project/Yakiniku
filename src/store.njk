@@ -6,6 +6,9 @@ pagination:
 permalink: "/{{ store.region }}/{{ store.slug }}/index.html"
 ---
 {#- 社内名称: {{ store.internal_name }} -#}
+{%- if store.closed -%}
+{%- include "partials/closed.njk" -%}
+{%- else -%}
 {%- set desc = "All-you-can-eat wagyu yakiniku BBQ in " + store.city + ". Run by cattle farmers — we raise our own wagyu. " + store.name -%}
 {%- set canonical = stores.domain + "/" + store.region + "/" + store.slug + "/" -%}
 {#- 予約リンク。TableCheck 側で「公式サイト経由」と、どのボタンから来たかが分かるようにする -#}
@@ -1152,3 +1155,4 @@ var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 {% include "partials/acq-forward.njk" %}
 </body>
 </html>
+{%- endif -%}
