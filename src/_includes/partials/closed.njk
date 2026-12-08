@@ -1,0 +1,66 @@
+{#-
+  閉店告知ページ。stores.js で closed: true にした店舗は、通常のLPの代わりにこのページを出す。
+  - noindex で検索結果から外す（URL自体は残すので、広告・地図・ブックマークから来た人に告知できる）
+  - 予約ボタン・電話ボタンは出さない
+  - closed_nearby に書いた近隣店舗へ案内する
+-#}
+<!doctype html>
+<html lang="en" data-store="{{ store.region }}-{{ store.slug }}" data-status="closed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<title>Closed — {{ store.name }}</title>
+<meta name="description" content="{{ stores.brand }} {{ store.name_short }} has permanently closed. Thank you for dining with us.">
+<meta name="theme-color" content="#0B0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+{%- if stores.gtm_id %}
+<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ stores.gtm_id }}');</script>
+{%- endif %}
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#0B0908;color:#F6EFDD}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;
+  padding:clamp(40px,8vw,96px) 22px}
+main{width:100%;max-width:620px;text-align:center}
+.mark{width:min(260px,62vw);height:auto;opacity:.92}
+.label{margin:clamp(34px,5vw,52px) 0 0;font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:#AFA492}
+h1{margin:18px 0 0;font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:clamp(30px,6vw,52px);line-height:1.1;letter-spacing:-.025em}
+.msg{margin:26px 0 0;font-size:13px;line-height:2;color:#BFB4A2}
+.msg span{display:block}
+hr{border:0;border-top:1px solid rgba(246,239,221,.14);margin:clamp(36px,5vw,52px) auto;width:64px}
+.near{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#AFA492}
+ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+a.store{display:block;padding:16px 18px;border:1px solid rgba(246,239,221,.22);color:#F6EFDD;text-decoration:none;
+  font-size:12px;line-height:1.7;letter-spacing:.04em;transition:border-color .2s,background .2s}
+a.store:hover,a.store:focus-visible{border-color:#F6EFDD;background:rgba(246,239,221,.05)}
+a.store small{display:block;color:#AFA492;font-size:10.5px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="/{{ stores.logo_wordmark }}" width="996" height="276" alt="{{ stores.brand }}">
+  <p class="label">{{ store.area_label }}</p>
+  <h1>We have closed.</h1>
+  <p class="msg">
+    <span>This restaurant has permanently closed.</span>
+    <span>Thank you to everyone who dined with us.</span>
+    <span lang="ja">当店は閉店いたしました。長らくのご愛顧、誠にありがとうございました。</span>
+    <span lang="zh-Hans">本店已停止营业。衷心感谢您长久以来的惠顾。</span>
+    <span lang="ko">본 매장은 폐점하였습니다. 그동안 이용해 주셔서 감사합니다.</span>
+  </p>
+  {%- if store.closed_nearby and store.closed_nearby.length %}
+  <hr>
+  <p class="near">Nearby restaurants</p>
+  <ul>
+    {%- for n in store.closed_nearby %}
+    <li><a class="store" href="{{ n.url }}">{{ n.name }}{% if n.note %}<small>{{ n.note }}</small>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</main>
+</body>
+</html>
